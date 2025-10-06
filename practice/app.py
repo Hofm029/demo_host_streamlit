@@ -1,0 +1,19 @@
+import streamlit as st
+
+def fact(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * fact(n - 1)
+    
+def main():
+    st.title("Factorial Calculator")
+    number = st.number_input("Enter a non-negative integer:", min_value=0, max_value=900, step=1)
+    
+    if st.button("Calculate Factorial"):
+        result = fact(number)
+        st.write(f"The factorial of {number} is {result}")
+        st.balloons()
+        
+if __name__ == "__main__":
+    main()
